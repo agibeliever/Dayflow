@@ -11,8 +11,10 @@
 <div align="center">
   <!-- Badges -->
   <img src="https://img.shields.io/badge/macOS-13%2B-000?logo=apple" alt="Platform: macOS 13+">
+  <img src="https://img.shields.io/badge/Windows-10%2B-0078D6?logo=windows" alt="Platform: Windows 10+ (prototype)">
   <img src="https://img.shields.io/badge/SwiftUI-✓-orange" alt="SwiftUI">
-  <img src="https://img.shields.io/badge/Updates-Sparkle-informational" alt="Updates: Sparkle">
+  <img src="https://img.shields.io/badge/C%2B%2B-17-blue" alt="C++17 prototype">
+  <img src="https://img.shields.io/badge/Updates-Sparkle%20(mac)-informational" alt="Updates: Sparkle">
   <img src="https://img.shields.io/badge/AI-Gemini%20or%20Local-blue" alt="AI: Gemini / Local">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License: MIT">
 </div>
@@ -44,8 +46,10 @@
 
 ## What is Dayflow?
 
-Dayflow is a **native macOS app** (SwiftUI) that records your screen at **1 FPS**, analyzes it **every 15 minutes** with AI, and generates a **timeline** of your activities with summaries. 
-It's lightweight (25MB app size) and uses ~100MB of RAM and <1% cpu. 
+Dayflow is a **native macOS app** (SwiftUI) that records your screen at **1 FPS**, analyzes it **every 15 minutes** with AI, and generates a **timeline** of your activities with summaries.
+It's lightweight (25MB app size) and uses ~100MB of RAM and <1% cpu.
+
+> 🪟 **Windows prototype now available**: check out [`windows/`](windows/README.md) for a C++17 recorder that mirrors the macOS capture pipeline. It ships with a CMake project so you can compile it with Visual Studio 2022 on Windows 10+.
 
 > _Privacy‑minded by design_: You choose your AI provider. Use **Gemini** (bring your own API key) or **local models** (Ollama / LM Studio). See **Data & Privacy** for details.
 
@@ -131,7 +135,7 @@ flowchart LR
 
 ## Quickstart
 
-**Download (end users)**
+**Download (macOS end users)**
 1. Grab the latest `Dayflow.dmg` from **GitHub Releases**.
 2. Open the app; grant **Screen & System Audio Recording** when prompted:  
    macOS → **System Settings** → **Privacy & Security** → **Screen & System Audio Recording** → enable **Dayflow**.
@@ -142,10 +146,23 @@ flowchart LR
   </a>
 </div>
 
-**Build from source (developers)**
+**Build from source (macOS developers)**
 1. Install **Xcode 15+** and open `Dayflow.xcodeproj`.
 2. Run the `Dayflow` scheme on macOS 13+.
 3. In your Run **scheme**, add your `GEMINI_API_KEY` under _Arguments > Environment Variables_ (if using Gemini).
+
+**Build the Windows prototype**
+1. Install **Visual Studio 2022** (Desktop Development with C++) or the **MSVC Build Tools** with CMake.
+2. Open a Developer PowerShell prompt and run:
+
+   ```powershell
+   cd windows
+   cmake -S . -B build
+   cmake --build build --config Release
+   ./build/Release/dayflow_recorder.exe
+   ```
+
+3. The recorder writes PNG frames to `%LOCALAPPDATA%/DayflowWin/` until you press **Ctrl+C**.
 
 ---
 
